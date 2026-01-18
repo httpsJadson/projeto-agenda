@@ -1,0 +1,14 @@
+<header>
+    <nav class=" w-full bg-[#2f3a3e] flex justify-between items-center p-6">
+        <a href="/" class=" text-[white] text-[20px] font-bold">Agenda</a>
+        <ul class="navbar-nav  flex space-x-4 list-none m-0 p-0">
+            <% if(!user){ %>
+            <li class="nav-item"><a href="/login/index" class="nav-link text-white font-medium text-fg-brand">Entrar</a></li>
+            
+            <% } else { %>
+            <li class="nav-item"><a href="/contato/index" class="nav-link text-white font-medium text-fg-brand">Cadastrar Contato</a></li>
+            <li class="nav-item"><a href="/login/logout" class="nav-link text-white font-medium text-fg-brand">Sair</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>

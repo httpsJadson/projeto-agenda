@@ -1,0 +1,17 @@
+<div id="mensage">
+    <% if (errors.length > 0) { %>
+        <div id="error" class="text-red-800 bg-red-200 rounded-md w-[800px] p-3">
+            <% errors.forEach(function(error) { %>
+                <p><%= error %></p>
+            <% }); %>
+        </div>
+    <% } %>
+    
+    <% if (success.length > 0) { %>
+        <div id="success" class="text-green-800 bg-green-200 rounded-md w-[800px] p-3">
+            <% success.forEach(function(success) { %>
+                <p><%= success %></p>
+            <% }); %>
+        </div>
+    <% } %>
+</div>
