@@ -1,4 +1,4 @@
-const Login = require('../models/LoginModel');
+const Login = require('../models/loginModel');
 
 exports.index = (req, res) => {
   // Garante que as variáveis estejam sempre definidas

@@ -6,11 +6,6 @@ exports.middlewareGlobal = (req, res, next) => {
   next();
 };
 
-
-exports.outroMiddleware = (req, res, next) => {
-  next();
-};
-
 exports.checkCsrfError = (err, req, res, next) => {
   if(err) {
     console.log(err.message);

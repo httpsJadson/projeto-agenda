@@ -13,15 +13,18 @@ route.get('/', homeController.index);
 
 //rotas de login e cadastro
 route.get('/login/index', loginController.index);
-route.get('/cadastro/index', registerController.index);
-route.post('/login/validation', loginController.validation);
-route.get('/login/logout', loginController.logout);
-route.post('/cadastro/register', registerController.register);
+route.get('/cadastro/index', registerController.index); // Create
+route.post('/login/validation', loginController.validation); //Read
+route.get('/login/logout', loginController.logout); // Delete da session
+route.post('/cadastro/register', registerController.register); // Create
 
 // rotas de contato
 route.get('/contato/index', loginRequired, contatoController.index);
-route.post('/contato/create', contatoController.create);
-route.get('/contato/index/:id', contatoController.update);
-route.get('/contato/delete/:id', contatoController.delete);
+
+// Rotas do CRUD
+route.post('/contato/create', contatoController.create); //Create
+route.get('/contato/index/:id', contatoController.updateRender); // Read
+route.post('/contato/update/:id', contatoController.update); // Update
+route.get('/contato/delete/:id', contatoController.delete); //Delete
  
 module.exports = route;

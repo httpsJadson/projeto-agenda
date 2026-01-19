@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const validator = require('validator');
 
 const contatoSchema = new mongoose.Schema({
-    userId: {type: String, required: true},
+    userId: {type: String, required: false},
     nome: {type: String, required: true},
     sobrenome: {type: String, required: false, default: ''},
     telefone: {type: String, required: false, default: ''},
@@ -40,6 +40,14 @@ Contato.prototype.valida = function (){
         {this.errors.push('Email ou telefone devem ser cadastrados');}
 
 }
+
+Contato.prototype.update = async function(id) {
+  if(typeof id !== 'string') return;
+  this.valida();
+  if(this.errors.length > 0) return;
+  this.contato = await contatoModel.findByIdAndUpdate(id, this.body, { new: true });
+};
+
 Contato.prototype.cleanUp = function(){
     for(const key in this.body){
         if(typeof this.body[key] !== 'string'){
@@ -63,8 +71,8 @@ Contato.delete = async function(id) {
   return contato;
 };
 
-Contato.buscaContatos = async function(id){
-    const contatos = await contatoModel.find().sort({ criadoEm: -1 });
+Contato.buscaContatos = async function(ownerId){
+    const contatos = await contatoModel.find({ userId: ownerId}).sort({ criadoem: -1});
     return contatos;
 }
 

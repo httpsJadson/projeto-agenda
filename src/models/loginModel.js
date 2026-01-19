@@ -13,7 +13,6 @@ class login {
     constructor(body) {
         this.body = body;
         this.errors = [];
-        this.sucsess = [];
         this.login = null;
     }
     async validation() {
